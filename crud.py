@@ -251,7 +251,7 @@ def editar_livro():
 
                     print(
                         "Os campos título/autor não podem estar vazios, o campo "
-                        "preço tem que ser maior que 0 e a quantidade não pode ser menos que 0."
+                        "preço tem que ser maior que 0 e a quantidade não pode ser menor que 0."
                     )
 
                 else:
@@ -277,19 +277,34 @@ def editar_livro():
 def excluir_livro():
     """Função para excluir um livro do acervo."""
 
-    codigo_do_livro = int(input("Digite o código do livro: "))
+    try:
+        codigo_do_livro = int(input("Digite o código do livro: "))
 
+    except ValueError:
+        print("Código inválido. Só números são aceitos.")
+        return
+        
     encontrado = False
 
     for livro in livros:
         if codigo_do_livro == livro["codigo"]:
             encontrado = True
+            print("Título:",livro["titulo"])
 
-            livros.remove(livro)
-            salvar_livros(livros)
+            confirmacao = input("Você tem certeza de que quer excluir o livro? (S/N): ").upper()
 
-            print("Ótimo. A exclusão foi feita com sucesso.")
+            if confirmacao == "S":
+                livros.remove(livro)
+                salvar_livros(livros)
+                print("Ótimo. A exclusão foi feita com sucesso.")
+
+            elif confirmacao == "N":
+                print("Exclusão cancelada.")
+
+            else:
+                print("Opção errada. Digite S para excluir ou N para cancelar")
+
             break
 
     if not encontrado:
-        print("O livro não foi encontrado no acervo.")
+      print("O livro não foi encontrado no acervo.")
