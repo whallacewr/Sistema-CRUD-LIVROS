@@ -29,13 +29,33 @@ def cadastrar_livro():
                 "preço deve ser maior que 0 e a quantidade não pode ser menor que 0."
             )
 
+        elif genero not in (
+            "Romance",
+            "Ficção",
+            "Cordel",
+            "Poesia",
+            "Didático",
+            "Infantil",
+            "Biografia",
+            "Outros",
+        ):
+            print("O gênero é inválido.")
+            return
+
+        
+        elif estado not in (
+            "Ótimo",
+            "Regular",
+            "Bom",
+        ):
+            print("O estado do livro é inválido.")
+
         else:
             for livro in livros:
                 if livro["isbn"] == isbn:
                     print(
                         "Esse ISBN já está cadastrado no acervo, por favor digite outro ISBN. "
                     )
-                    return
 
             maior_codigo = 0
 
@@ -358,13 +378,53 @@ def vender_livro():
 
             print(f"Estoque restante: {livro['quantidade']}")
 
-
             salvar_livros(livros)
             print("Parabéns. A venda foi realizada.")
+            return
 
     if not encontrado:
         print("O livro não foi encontrado no acervo.")
         return
 
-vender_livro()
-listar_livros()
+
+def relatorio_estoque():
+    """Função para mostrar os livros em estoque com até 2 unidades"""
+
+    encontrado = False
+
+    for livro in livros:
+        if livro["quantidade"] <= 2:
+            encontrado = True
+            print("Título:", livro["titulo"])
+            print("Quantidade no estoque:", livro["quantidade"])
+
+    if not encontrado:
+        print("Não possui livro com estoque menor/igual a 2.")
+
+
+def relatorio_genero():
+    """Mostra a quantidade de títulos cadastrados por gênero."""
+
+    contagem = {}
+
+    for livro in livros:
+        genero = livro["genero"]
+        contagem[genero] = contagem.get(genero, 0) + 1
+
+    if not contagem:
+        print("Nenhum livro cadastrado no acervo. ")
+        return
+
+    for genero, quantidade in contagem.items():
+        print(f"{genero}: {quantidade} títulos")
+
+
+def relatorio_valor_total_acervo():
+    """Calcula o valor total dos livros disponíveis no estoque."""
+
+    valor_total = 0
+
+    for livro in livros:
+        valor_total += livro["preco"] * livro["quantidade"]
+
+    print(f"Valor total: R$ {valor_total:.2f}")
