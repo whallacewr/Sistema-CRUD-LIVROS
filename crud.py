@@ -283,15 +283,17 @@ def excluir_livro():
     except ValueError:
         print("Código inválido. Só números são aceitos.")
         return
-        
+
     encontrado = False
 
     for livro in livros:
         if codigo_do_livro == livro["codigo"]:
             encontrado = True
-            print("Título:",livro["titulo"])
+            print("Título:", livro["titulo"])
 
-            confirmacao = input("Você tem certeza de que quer excluir o livro? (S/N): ").upper()
+            confirmacao = input(
+                "Você tem certeza de que quer excluir o livro? (S/N): "
+            ).upper()
 
             if confirmacao == "S":
                 livros.remove(livro)
@@ -307,4 +309,62 @@ def excluir_livro():
             break
 
     if not encontrado:
-      print("O livro não foi encontrado no acervo.")
+        print("O livro não foi encontrado no acervo.")
+
+
+def vender_livro():
+    """Função para registrar a venda de livros."""
+
+    try:
+        codigo_do_livro = int(input("Digite o código do livro: "))
+
+    except ValueError:
+        print("Código inválido. Só números são aceitos.")
+        return
+
+    encontrado = False
+
+    for livro in livros:
+        if codigo_do_livro == livro["codigo"]:
+            encontrado = True
+            print("Título:", livro["titulo"])
+            print("Quantidade:", livro["quantidade"])
+
+            try:
+                quantidade_de_vendas = int(
+                    input("Digite a quantidade de livros para a venda: ")
+                )
+
+            except ValueError:
+                print("Digite os valores numéricos corretos.")
+                return
+
+            if quantidade_de_vendas <= 0:
+                print("Essa quantidade é inválida. ")
+                return
+
+            elif quantidade_de_vendas > livro["quantidade"]:
+                print("O estoque é insuficiente.")
+                return
+
+            valor_total = livro["preco"] * quantidade_de_vendas
+
+            if livro["estado"] == "Regular":
+                valor_total = valor_total * 0.80
+
+            print(f"Valor total: R$ {valor_total:.2f}")
+
+            livro["quantidade"] -= quantidade_de_vendas
+
+            print(f"Estoque restante: {livro['quantidade']}")
+
+
+            salvar_livros(livros)
+            print("Parabéns. A venda foi realizada.")
+
+    if not encontrado:
+        print("O livro não foi encontrado no acervo.")
+        return
+
+vender_livro()
+listar_livros()

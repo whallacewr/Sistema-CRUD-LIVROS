@@ -7,7 +7,7 @@
         "genero": "Romance",
         "estado": "Regular",
         "preco": 59.89,
-        "quantidade": 3
+        "quantidade": 0
     },
     {
         "codigo": 2,
@@ -27,7 +27,7 @@
         "genero": "Romance",
         "estado": "Ótimo",
         "preco": 35.0,
-        "quantidade": 12
+        "quantidade": 7
     },
     {
         "codigo": 4,
