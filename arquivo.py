@@ -9,8 +9,8 @@ def carregar_livros():
 
 
     except FileNotFoundError:
-     print("Arquivo não encontrado. Iniciando acervo vazio.")
-    return []
+      print("Arquivo não encontrado. Iniciando acervo vazio.")
+      return []
 
 
 def salvar_livros(livros):
