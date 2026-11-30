@@ -1,7 +1,8 @@
-from arquivo import carregar_livros, salvar_livros
+from dados import livros, isbns_cadastrados
+from arquivo import salvar_livros
 from utils import validar_isbn
 
-livros = carregar_livros()
+
 
 
 def cadastrar_livro():
@@ -10,7 +11,7 @@ def cadastrar_livro():
     try:
         titulo = input("Digite o título do livro: ")
         autor = input("Digite o autor do livro: ")
-        isbn = input("Digite o ISBN do livro: ")
+        isbn = input("Digite o ISBN do livro: ").strip()
         genero = input("Digite o gênero do livro: ")
         estado = input("Digite o estado de conservação do livro: ")
         preco = float(input("Digite o preço do livro: "))
@@ -51,11 +52,10 @@ def cadastrar_livro():
             print("O estado do livro é inválido.")
 
         else:
-            for livro in livros:
-                if livro["isbn"] == isbn:
-                    print(
-                        "Esse ISBN já está cadastrado no acervo, por favor digite outro ISBN. "
-                    )
+            if isbn in isbns_cadastrados:
+               print("Esse ISBN já está cadastrado no acervo.")
+               return
+                    
 
             maior_codigo = 0
 
@@ -75,6 +75,7 @@ def cadastrar_livro():
             }
 
             livros.append(novo_livro)
+            isbns_cadastrados.add(isbn)
             salvar_livros(livros)
 
             print("Parabéns. O livro foi cadastrado com sucesso.")
@@ -252,16 +253,9 @@ def editar_livro():
                     )
                     return
 
-                for outro_livro in livros:
-                    if (
-                        outro_livro["isbn"] == novo_isbn
-                        and outro_livro["codigo"] != codigo_livro
-                    ):
-                        print(
-                            "Esse ISBN já pertence a outro livro. Por favor digite outro."
-                        )
-                        return
-
+                if novo_isbn in isbns_cadastrados and novo_isbn != livro["isbn"]:
+                    print("Esse ISBN já pertence a outro livro.")
+                    return
                 if (
                     novo_titulo.strip() == ""
                     or novo_autor.strip() == ""
@@ -277,6 +271,10 @@ def editar_livro():
                 else:
                     livro["titulo"] = novo_titulo
                     livro["autor"] = novo_autor
+
+                    isbns_cadastrados.discard(livro["isbn"])
+                    isbns_cadastrados.add(novo_isbn)
+
                     livro["isbn"] = novo_isbn
                     livro["genero"] = novo_genero
                     livro["estado"] = novo_estado
@@ -316,6 +314,7 @@ def excluir_livro():
             ).upper()
 
             if confirmacao == "S":
+                isbns_cadastrados.discard(livro["isbn"])
                 livros.remove(livro)
                 salvar_livros(livros)
                 print("Ótimo. A exclusão foi feita com sucesso.")
