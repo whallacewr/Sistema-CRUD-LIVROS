@@ -5,7 +5,7 @@ from tkinter import ttk
 def abrir_tela_cadastro():
     tela_cadastro = tk.Toplevel(janela)
     tela_cadastro.title("Cadastrar Livro")
-    tela_cadastro.geometry("600x700")
+    tela_cadastro.geometry("600x850")
     tela_cadastro.configure(bg="#F2F4F8")
 
     titulo_cadastro = tk.Label(
@@ -111,20 +111,33 @@ def abrir_tela_cadastro():
 
     label_quantidade.pack(pady=(10, 5))
 
-    entrada_quantidade = tk.Entry(
+        entrada_quantidade = tk.Entry(
         tela_cadastro,
         font=("Arial", 12),
         width=35
-)
+    )
 
     entrada_quantidade.pack()
 
+    def salvar_livro():
+        print("Botão Salvar Livro clicado!")
+
+    botao_salvar = tk.Button(
+        tela_cadastro,
+        text="Salvar Livro",
+        font=("Arial", 12, "bold"),
+        bg="#18314D",
+        fg="white",
+        width=22,
+        height=2,
+        cursor="hand2",
+        command=salvar_livro
+    )
+
+    botao_salvar.pack(pady=20)
+
+
 janela = tk.Tk()
-
-
-janela.title("Sebo Encontro dos Rios")
-janela.geometry("800x550")
-janela.configure(bg="#F2F4F8")
 
 titulo = tk.Label(
         janela,

@@ -48,5 +48,15 @@
         "estado": "Ótimo",
         "preco": 90.0,
         "quantidade": 5
+    },
+    {
+        "codigo": 6,
+        "titulo": "As aventuras de enzinho soft.",
+        "autor": "enzinho software",
+        "isbn": "1234567890123",
+        "genero": "Romance",
+        "estado": "Bom",
+        "preco": 240.6,
+        "quantidade": 123
     }
 ]
