@@ -1,5 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
+from tkinter import messagebox
+from crud import cadastrar_dados_livros
 
 
 def abrir_tela_cadastro():
@@ -111,7 +113,7 @@ def abrir_tela_cadastro():
 
     label_quantidade.pack(pady=(10, 5))
 
-        entrada_quantidade = tk.Entry(
+    entrada_quantidade = tk.Entry(
         tela_cadastro,
         font=("Arial", 12),
         width=35
@@ -120,7 +122,23 @@ def abrir_tela_cadastro():
     entrada_quantidade.pack()
 
     def salvar_livro():
-        print("Botão Salvar Livro clicado!")
+        titulo = entrada_titulo.get()
+        autor = entrada_autor.get()
+        isbn = entrada_isbn.get()
+        genero = entrada_genero.get()
+        estado = entrada_estado.get()
+        preco = entrada_preco.get()
+        quantidade = entrada_quantidade.get()
+
+        sucesso, mensagem = cadastrar_dados_livros(
+            titulo, autor, isbn, genero, estado, preco, quantidade
+        )
+
+        if sucesso:
+            messagebox.showinfo("Sucesso", mensagem)
+            tela_cadastro.destroy()
+        else:
+            messagebox.showerror("Erro no cadastro", mensagem)
 
     botao_salvar = tk.Button(
         tela_cadastro,
@@ -138,6 +156,10 @@ def abrir_tela_cadastro():
 
 
 janela = tk.Tk()
+
+janela.title("Sebo Encontro dos Rios")
+janela.geometry("800x550")
+janela.configure(bg="#F2F4F8")
 
 titulo = tk.Label(
         janela,

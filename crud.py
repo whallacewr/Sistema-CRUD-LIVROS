@@ -2,7 +2,74 @@ from dados import livros, isbns_cadastrados
 from arquivo import salvar_livros
 from utils import validar_isbn
 
+def cadastrar_dados_livros(titulo, autor, isbn, genero, estado, preco, quantidade):
+    """Cadastra um livro a partir dos dados recebidos."""
+    titulo = titulo.strip()
+    autor = autor.strip()
+    isbn = isbn.strip()
+    genero = genero.strip().capitalize()
+    estado = estado.strip().capitalize()
 
+    if not titulo or not autor:
+        return False, "O título e o autor não podem estar vazios."
+    
+    if not validar_isbn(isbn):
+        return False, "O ISBN deve conter exatamente 13 números."
+
+    generos_validos = (
+        "Romance", "Ficção", "Cordel", "Poesia",
+        "Didático", "Infantil", "Biografia", "Outros"
+    )
+
+    if genero not in generos_validos:
+        return False, "O gênero informado é inválido."
+
+    estados_validos = ("Ótimo", "Bom", "Regular")
+
+    if estado not in estados_validos:
+        return False, "O estado de conservação é inválido."
+
+    try:
+        preco = float(str(preco).replace(",", "."))
+        quantidade = int(quantidade)
+
+    except ValueError:
+        return False, "O preço e a quantidade devem ser números válidos."
+
+    if preco <= 0:
+        return False, "O preço deve ser maior que zero."
+
+    if quantidade < 0:
+        return False, "A quantidade não pode ser negativa."
+
+    for livro in livros:
+        if livro["isbn"] == isbn:
+            return False, "Esse ISBN já está cadastrado no acervo."
+
+    maior_codigo = 0
+
+    for livro in livros:
+        if livro["codigo"] > maior_codigo:
+            maior_codigo = livro["codigo"]
+
+    novo_codigo = maior_codigo + 1
+
+    novo_livro = {
+        "codigo": novo_codigo,
+        "titulo": titulo,
+        "autor": autor,
+        "isbn": isbn,
+        "genero": genero,
+        "estado": estado,
+        "preco": preco,
+        "quantidade": quantidade
+    }
+
+    livros.append(novo_livro)
+    isbns_cadastrados.add(isbn)
+    salvar_livros(livros)
+
+    return True, "Livro cadastrado com sucesso!"
 
 
 def cadastrar_livro():
@@ -12,8 +79,8 @@ def cadastrar_livro():
         titulo = input("Digite o título do livro: ")
         autor = input("Digite o autor do livro: ")
         isbn = input("Digite o ISBN do livro: ").strip()
-        genero = input("Digite o gênero do livro: ")
-        estado = input("Digite o estado de conservação do livro: ")
+        genero = input("Digite o gênero do livro: ").strip().capitalize()
+        estado = input("Digite o estado de conservação do livro: ").strip().capitalize()
         preco = float(input("Digite o preço do livro: "))
         quantidade = int(input("Digite a quantidade de livros: "))
 
