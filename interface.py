@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk
 from tkinter import messagebox
 from crud import cadastrar_dados_livros
+from tela_listagem import abrir_tela_listagem
 
 
 def abrir_tela_cadastro():
@@ -201,7 +202,7 @@ botao_listar = tk.Button(
         width=22,
         height=2,
         cursor="hand2",
-)
+        command=lambda: abrir_tela_listagem(janela))
 
 botao_listar.grid(row=0, column=1, padx=10, pady=10)
 
