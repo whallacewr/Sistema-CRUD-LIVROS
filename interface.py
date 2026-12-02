@@ -88,7 +88,7 @@ def abrir_tela_cadastro():
     entrada_estado.pack()
 
     label_preco = tk.Label(
-    tela_cadastro,
+        tela_cadastro,
         text="Preço do Livro (R$):",
         font=("Arial", 12),
         bg="#F2F4F8"
@@ -97,19 +97,19 @@ def abrir_tela_cadastro():
     label_preco.pack(pady=(10, 5))
 
     entrada_preco = tk.Entry(
-        tela_cadastro,
-        font=("Arial", 12),
-        width=35
-)
+       tela_cadastro,
+       font=("Arial", 12),
+       width=35
+    )
 
     entrada_preco.pack()
 
     label_quantidade = tk.Label(
-    tela_cadastro,
-    text="Quantidade de Livros:",
-    font=("Arial", 12),
-    bg="#F2F4F8"
-)
+        tela_cadastro,
+        text="Quantidade de Livros:",
+        font=("Arial", 12),
+        bg="#F2F4F8"
+    )
 
     label_quantidade.pack(pady=(10, 5))
 
@@ -136,7 +136,14 @@ def abrir_tela_cadastro():
 
         if sucesso:
             messagebox.showinfo("Sucesso", mensagem)
-            tela_cadastro.destroy()
+
+            entrada_titulo.delete(0, tk.END)
+            entrada_autor.delete(0, tk.END)
+            entrada_isbn.delete(0, tk.END)
+            entrada_genero.set("")
+            entrada_estado.set("")
+            entrada_preco.delete(0, tk.END)
+            entrada_quantidade.delete(0, tk.END)
         else:
             messagebox.showerror("Erro no cadastro", mensagem)
 
